@@ -215,9 +215,16 @@ func UnTarGz(tarFile, dest string) error {
 			if err != nil {
 				return err
 			}
-			io.Copy(file, tr)
+			_, copyErr := io.Copy(file, tr)
+			closeErr := file.Close()
+			if copyErr != nil {
+				return copyErr
+			}
+			if closeErr != nil {
+				return closeErr
+			}
 			// Set the file permission, so that it can be guaranteed to be the same as the original file permission. If not set, it will be set according to the umask of the current system.
-			os.Chmod(fi.Name(), fi.Mode().Perm())
+			_ = os.Chmod(filename, fi.Mode().Perm())
 		}
 	}
 	return nil

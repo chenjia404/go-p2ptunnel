@@ -37,11 +37,11 @@ type Conf struct {
 	ConfigPath string
 }
 
-func init() {
-	flag.Parse()
-}
-
 func LoadConfig() error {
+	// 延迟解析命令行，避免包初始化阶段抢走 testing 等后续注册的标志。
+	if !flag.Parsed() {
+		flag.Parse()
+	}
 	return LoadConfigByPath(*configPath)
 }
 

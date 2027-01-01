@@ -28,4 +28,5 @@ go-p2ptunnel 是一个基于 libp2p 的 P2P TCP 隧道工具（Go 语言），�
 
 - QUIC UDP 缓冲区大小警告（`failed to sufficiently increase receive buffer size`）不影响功能，仅影响性能。
 - 使用 `-nodisc` 标志关闭节点发现可加速本地测试。
-- 项目要求 Go 1.26+（见 `go.mod`）。
+- 项目要求 Go 1.27+（见 `go.mod`）。
+- 单元测试覆盖配置加载、HTTP/HTTPS 代理、更新包解压与签名校验、libp2p 节点互联以及本地隧道回环。
