@@ -85,7 +85,7 @@ func loadUserPrivKey() (priv crypto.PrivKey, err error) {
 }
 
 var (
-	version   = "0.2.39"
+	version   = "0.2.40"
 	gitRev    = ""
 	buildTime = ""
 )
